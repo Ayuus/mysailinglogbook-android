@@ -1025,8 +1025,7 @@ class MainActivity : AppCompatActivity() {
                     // the exact same accumulator/log-view path as every other line -- asked for
                     // explicitly: there was previously no single, unambiguous "this whole sync,
                     // including any publish step, is now finished" marker in the log at all.
-                    val timeText = java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault())
-                        .format(java.util.Date())
+                    val timeText = currentTimeText()
                     handleLogLine(getString(R.string.log_sync_done_at, timeText))
                 }
             } catch (e: Exception) {
@@ -1042,8 +1041,7 @@ class MainActivity : AppCompatActivity() {
                 // currently active one.
                 SyncNotificationService.stop(this)
                 if (syncSucceeded) {
-                    val timeText = java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault())
-                        .format(java.util.Date())
+                    val timeText = currentTimeText()
                     SyncNotificationService.postCompletionNotification(
                         this,
                         getString(R.string.notif_sync_done_at, timeText),
@@ -1603,6 +1601,10 @@ class MainActivity : AppCompatActivity() {
 
     /** nmea2log.run_outcome.publish_failed(): whether the publish after a build failed -- only an upload
      * that was attempted (a destination is set up) and did not succeed. */
+    /** The time of day as the log line and the notification of a finished sync show it. */
+    private fun currentTimeText(): String =
+        java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault()).format(java.util.Date())
+
     private fun publishFailedAfter(didPublish: Boolean): Boolean =
         Python.getInstance().getModule("nmea2log.run_outcome")
             .callAttr(
@@ -1835,8 +1837,7 @@ class MainActivity : AppCompatActivity() {
                 }
                 withActiveActivity { showSyncResult(result, publishFailed) }
                 if (syncSucceeded) {
-                    val timeText = java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault())
-                        .format(java.util.Date())
+                    val timeText = currentTimeText()
                     handleLogLine(getString(R.string.log_sync_done_at, timeText))
                 }
             } catch (e: Exception) {
@@ -1851,8 +1852,7 @@ class MainActivity : AppCompatActivity() {
                 // startSyncNotification()'s own eligibility check).
                 SyncNotificationService.stop(this)
                 if (syncSucceeded && SyncState.notificationForegrounded) {
-                    val timeText = java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault())
-                        .format(java.util.Date())
+                    val timeText = currentTimeText()
                     SyncNotificationService.postCompletionNotification(
                         this,
                         getString(R.string.notif_sync_done_at, timeText),

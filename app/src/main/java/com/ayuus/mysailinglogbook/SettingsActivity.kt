@@ -362,7 +362,7 @@ class SettingsActivity : AppCompatActivity() {
             getString(R.string.button_cache_data),
             getString(R.string.dialog_clear_data_cache_message),
         ) {
-            listOf(File(filesDir, SharedConstants.SAMPLE_CACHE_FILE_NAME), File(filesDir, ".trip_cache.pkl"))
+            listOf(File(filesDir, SharedConstants.SAMPLE_CACHE_FILE_NAME), File(filesDir, SharedConstants.TRIP_CACHE_FILE_NAME))
         }
         clearCacheRow(
             getString(R.string.button_cache_places),
